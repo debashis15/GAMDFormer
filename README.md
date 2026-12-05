@@ -1,44 +1,48 @@
 <div align="center">
 
-<h1>GAMDFormer</h1>
-<h3>A Gated Attention Modulation Transformer with Dual-Domain Interaction for Image Restoration</h3>
+<h1>GAMDFormer: A Gated Attention Modulation Transformer with Dual-Domain Interaction for Image Restoration</h1>
 
 <p>
-  <a href="https://github.com/debashis15/GAMDFormer/releases/tag/v1.0"><img src="https://img.shields.io/badge/Visuals_Release-v1.0-blue?style=for-the-badge" alt="Visuals Release v1.0"/></a>
+  <strong>Debashis Das</strong> and <strong>Suman Kumar Maji</strong>
+</p>
+
+<p>
+  <em>Accepted in <strong>IEEE Transactions on Consumer Electronics (IEEE TCE)</strong></em>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/IEEE%20TCE-Accepted-00629B?style=for-the-badge" alt="Accepted in IEEE Transactions on Consumer Electronics"/>
+  <a href="https://github.com/debashis15/GAMDFormer/releases/tag/v1.0"><img src="https://img.shields.io/badge/Visuals_Release-v1.0-2ea44f?style=for-the-badge" alt="Visuals Release v1.0"/></a>
   <img src="https://img.shields.io/badge/Tasks-Denoising%20%7C%20LLIE%20%7C%20Deblurring-6f42c1?style=for-the-badge" alt="Tasks"/>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge" alt="MIT License"/></a>
 </p>
 
 <p>
-  <a href="#-overview">Overview</a> •
-  <a href="#-released-visual-results">Released Visuals</a> •
-  <a href="#-visual-showcase">Visual Showcase</a> •
-  <a href="#-quantitative-results">Results</a> •
-  <a href="#-metric-verification">Verification</a> •
-  <a href="#-citation">Citation</a>
+  <a href="#abstract">Abstract</a> •
+  <a href="#released-visual-results">Released Visuals</a> •
+  <a href="#visual-comparisons">Visual Comparisons</a> •
+  <a href="#quantitative-results">Quantitative Results</a> •
+  <a href="#metric-verification">Verification</a> •
+  <a href="#citation">Citation</a>
 </p>
-
-<p><em>Official project page, quantitative benchmarks, evaluation scripts, and full generated visual outputs for <strong>GAMDFormer</strong> across Real &amp; Synthetic Image Denoising, Low-Light Image Enhancement (LLIE), and Single-Image Motion Deblurring.</em></p>
 
 </div>
 
 ---
 
-## ✨ Overview
+## Abstract
 
-Restoring a clean image from a degraded observation is fundamentally ill-posed: a unified restoration framework must suppress complex sensor noise, recover under-exposed low-light content, and invert severe motion blur across diverse imaging domains.
+Restoring a clean image from a degraded observation is fundamentally ill-posed: a unified restoration framework must suppress complex sensor noise, recover under-exposed low-light content, and invert severe motion blur across diverse consumer imaging scenarios. **GAMDFormer** addresses these challenges with a hierarchical encoder–decoder transformer that couples gated channel-spatial attention modulation with dual-domain spatial–frequency interaction.
 
-**GAMDFormer** introduces a hierarchical encoder–decoder restoration framework coupling gated channel-spatial attention modulation with dual-domain spatial–frequency interaction.
-
-> **Release Policy:** Due to ongoing proprietary deployment of the model architecture, the model implementation and pretrained weights are withheld in this repository. All **full test-set generated visual outputs** (`SIDD`, `LOLv1`, `GoPro`) and standalone **metric verification scripts** are publicly released below for transparent qualitative and quantitative inspection.
+> **Release Policy:** Due to ongoing proprietary deployment, the model implementation and pretrained weights are not publicly distributed in this repository. To support transparent qualitative and quantitative evaluation, all **full test-set generated visual outputs** (`SIDD`, `LOLv1`, `GoPro`) and a standalone **metric verification script** (`evaluate_results.py`) are publicly released.
 
 ---
 
-## 📦 Released Visual Results
+## Released Visual Results
 
-Download the full restored test-set images from [**GitHub Releases (`v1.0`)**](https://github.com/debashis15/GAMDFormer/releases/tag/v1.0):
+Download the complete restored test-set visual outputs from [**GitHub Releases (`v1.0`)**](https://github.com/debashis15/GAMDFormer/releases/tag/v1.0):
 
-| Benchmark | Restoration Task | Test Images | Format | Download (`v1.0`) |
+| Benchmark | Task | Test Images | Format | Download (`v1.0`) |
 | :--- | :--- | :---: | :---: | :---: |
 | **SIDD** | Real Image Denoising | 1,280 | PNG | [SIDD_visuals.zip](https://github.com/debashis15/GAMDFormer/releases/download/v1.0/SIDD_visuals.zip) |
 | **LOLv1** | Low-Light Image Enhancement | 15 | PNG | [LOLv1_visuals.zip](https://github.com/debashis15/GAMDFormer/releases/download/v1.0/LOLv1_visuals.zip) |
@@ -46,59 +50,67 @@ Download the full restored test-set images from [**GitHub Releases (`v1.0`)**](h
 
 ---
 
-## 🖼️ Visual Showcase
+## Visual Comparisons
 
-### 1. Real Image Denoising — SIDD
+### 1. Real Image Denoising (SIDD)
 <div align="center">
   <img src="assets/vis_sidd.png" width="88%" alt="SIDD Real Denoising Visual Results"/>
   <br/>
-  <sub>Qualitative comparison on SIDD real-world noisy images: Degraded Input (left), GAMDFormer (middle), Ground Truth (right).</sub>
+  <sub>Representative results on SIDD: Degraded Input (left), GAMDFormer (middle), Ground Truth (right).</sub>
 </div>
 
-### 2. Low-Light Image Enhancement — LOLv1
+### 2. Low-Light Image Enhancement (LOLv1)
 <div align="center">
   <img src="assets/vis_lolv1.png" width="88%" alt="LOLv1 Low-Light Enhancement Visual Results"/>
   <br/>
-  <sub>Qualitative comparison on LOLv1 low-light images: Degraded Input (left), GAMDFormer (middle), Ground Truth (right).</sub>
+  <sub>Representative results on LOLv1: Degraded Input (left), GAMDFormer (middle), Ground Truth (right).</sub>
 </div>
 
-### 3. Single-Image Motion Deblurring — GoPro
+### 3. Single-Image Motion Deblurring (GoPro)
 <div align="center">
   <img src="assets/vis_gopro.png" width="88%" alt="GoPro Motion Deblurring Visual Results"/>
   <br/>
-  <sub>Qualitative comparison on GoPro motion-blurred scenes: Degraded Input (left), GAMDFormer (middle), Ground Truth (right).</sub>
+  <sub>Representative results on GoPro: Degraded Input (left), GAMDFormer (middle), Ground Truth (right).</sub>
 </div>
 
 ---
 
-## 📊 Quantitative Results
+## Quantitative Results
 
-### Synthetic Blind Gaussian Color Denoising (CBSD68, `σ ∈ [0, 55]`)
-| Noise Level (`σ`) | Dataset | Avg PSNR (dB) ↑ | Avg SSIM ↑ |
-| :---: | :--- | :---: | :---: |
-| **15** | CBSD68 | **34.2542** | **0.9343** |
-| **25** | CBSD68 | **31.6278** | **0.8924** |
-| **50** | CBSD68 | **28.4270** | **0.8105** |
+### 1. Image Denoising (Synthetic Blind Gaussian Color, `σ ∈ [0, 55]`)
+| Benchmark | Noise Level (`σ`) | PSNR (dB) ↑ | SSIM ↑ |
+| :--- | :---: | :---: | :---: |
+| **CBSD68** | 15 | **34.2542** | **0.9343** |
+| **CBSD68** | 25 | **31.6278** | **0.8924** |
+| **CBSD68** | 50 | **28.4270** | **0.8105** |
 
-### Low-Light Image Enhancement (Paired & Unpaired Benchmarks)
-| Benchmark | Setting | Images | Avg PSNR (dB) ↑ | Avg SSIM ↑ | Avg NIQE ↓ |
+### 2. Low-Light Image Enhancement (Paired & Unpaired Benchmarks)
+
+**Paired Benchmarks:**
+| Benchmark | Test Images | PSNR (dB) ↑ | SSIM ↑ |
+| :--- | :---: | :---: | :---: |
+| **LOLv1** | 15 | **20.8925** | **0.7856** |
+| **LOLv2-Real** | 100 | **21.9646** | **0.8148** |
+| **MIT-Adobe FiveK** | 500 | **24.2760** | **0.8977** |
+
+**Unpaired Real-World Benchmarks (No-Reference NIQE ↓):**
+| Benchmark | DICM | LIME | MEF | NPE | Average |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **MIT-Adobe FiveK** | Paired | 500 | **24.2760** | **0.8977** | — |
-| **LOLv2-Synthetic** | Paired | 100 | **23.4241** | **0.9026** | — |
-| **LOLv2-Real** | Paired | 100 | **21.9646** | **0.8148** | — |
-| **LOLv1** | Paired | 15 | **20.8925** | **0.7856** | — |
-| **DICM / LIME / MEF / NPE / VV** | Unpaired (No-GT) | 128 | — | — | **3.9296** |
+| **NIQE ↓** | **3.9604** | **4.8739** | **3.7836** | **4.0349** | **4.1632** |
 
-### Single-Image Motion Deblurring (GoPro)
-| Benchmark | Images | Avg PSNR (dB) ↑ | Avg SSIM ↑ |
+### 3. Single-Image Motion Deblurring
+| Benchmark | Test Images | PSNR (dB) ↑ | SSIM ↑ |
 | :--- | :---: | :---: | :---: |
 | **GoPro** | 1,111 | **30.0383** | **0.8980** |
+| **HIDE** | — | — | — |
+| **RealBlur-J** | — | — | — |
+| **RealBlur-R** | — | — | — |
 
 ---
 
-## 🧪 Metric Verification
+## Metric Verification
 
-You can independently verify PSNR and SSIM (standard 11×11 Gaussian window, `σ = 1.5`) directly on the downloaded visual archives using `evaluate_results.py`:
+PSNR and SSIM (11×11 Gaussian window, `σ = 1.5`) can be verified directly on the released visual outputs against standard ground-truth benchmarks:
 
 ```bash
 git clone https://github.com/debashis15/GAMDFormer.git
@@ -113,32 +125,32 @@ python evaluate_results.py \
 
 ---
 
-## 🗂️ Repository Structure
+## Repository Structure
 
 ```text
 GAMDFormer/
-├── assets/                  # Curated side-by-side visual comparisons (SIDD, LOLv1, GoPro)
-├── evaluate_results.py      # Standalone PSNR & SSIM verification script
-├── requirements.txt         # Minimal evaluation dependencies
+├── assets/                  # Representative qualitative comparisons (SIDD, LOLv1, GoPro)
+├── evaluate_results.py      # Standalone PSNR and SSIM evaluation script
+├── requirements.txt         # Evaluation dependencies
 ├── LICENSE                  # MIT License
 └── README.md
 ```
 
 ---
 
-## 📝 Citation
+## Citation
 
-If you find **GAMDFormer** useful in your research, please consider citing:
+If you find **GAMDFormer** useful in your research, please cite our IEEE TCE paper:
 
 ```bibtex
-@article{gamdformer2026,
+@article{das2026gamdformer,
   title   = {GAMDFormer: A Gated Attention Modulation Transformer with Dual-Domain Interaction for Image Restoration},
   author  = {Das, Debashis and Maji, Suman Kumar},
-  journal = {arXiv preprint},
+  journal = {IEEE Transactions on Consumer Electronics},
   year    = {2026}
 }
 ```
 
-## 📄 License
+## License
 
 This repository is released under the [MIT License](LICENSE).
