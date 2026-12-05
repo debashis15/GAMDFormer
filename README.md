@@ -21,8 +21,7 @@
   <a href="#abstract">Abstract</a> •
   <a href="#released-visual-results">Released Visuals</a> •
   <a href="#visual-comparisons">Visual Comparisons</a> •
-  <a href="#quantitative-results">Quantitative Results</a> •
-  <a href="#metric-verification">Verification</a> •
+  <a href="#code--pretrained-weights">Code &amp; Weights</a> •
   <a href="#citation">Citation</a>
 </p>
 
@@ -33,8 +32,6 @@
 ## Abstract
 
 Restoring a clean image from a degraded observation is fundamentally ill-posed: a unified restoration framework must suppress complex sensor noise, recover under-exposed low-light content, and invert severe motion blur across diverse consumer imaging scenarios. **GAMDFormer** addresses these challenges with a hierarchical encoder–decoder transformer that couples gated channel-spatial attention modulation with dual-domain spatial–frequency interaction.
-
-> **Release Policy:** Due to ongoing proprietary deployment, the model implementation and pretrained weights are not publicly distributed in this repository. To support transparent qualitative and quantitative evaluation, all **full test-set generated visual outputs** (`SIDD`, `LOLv1`, `GoPro`) and a standalone **metric verification script** (`evaluate_results.py`) are publicly released.
 
 ---
 
@@ -75,66 +72,11 @@ Download the complete restored test-set visual outputs from [**GitHub Releases (
 
 ---
 
-## Quantitative Results
+## Code & Pretrained Weights
 
-### 1. Image Denoising (Synthetic Blind Gaussian Color, `σ ∈ [0, 55]`)
-| Benchmark | Noise Level (`σ`) | PSNR (dB) ↑ | SSIM ↑ |
-| :--- | :---: | :---: | :---: |
-| **CBSD68** | 15 | **34.2542** | **0.9343** |
-| **CBSD68** | 25 | **31.6278** | **0.8924** |
-| **CBSD68** | 50 | **28.4270** | **0.8105** |
-
-### 2. Low-Light Image Enhancement (Paired & Unpaired Benchmarks)
-
-**Paired Benchmarks:**
-| Benchmark | Test Images | PSNR (dB) ↑ | SSIM ↑ |
-| :--- | :---: | :---: | :---: |
-| **LOLv1** | 15 | **20.8925** | **0.7856** |
-| **LOLv2-Real** | 100 | **21.9646** | **0.8148** |
-| **MIT-Adobe FiveK** | 500 | **24.2760** | **0.8977** |
-
-**Unpaired Real-World Benchmarks (No-Reference NIQE ↓):**
-| Benchmark | DICM | LIME | MEF | NPE | Average |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **NIQE ↓** | **3.9604** | **4.8739** | **3.7836** | **4.0349** | **4.1632** |
-
-### 3. Single-Image Motion Deblurring
-| Benchmark | Test Images | PSNR (dB) ↑ | SSIM ↑ |
-| :--- | :---: | :---: | :---: |
-| **GoPro** | 1,111 | **30.0383** | **0.8980** |
-| **HIDE** | — | — | — |
-| **RealBlur-J** | — | — | — |
-| **RealBlur-R** | — | — | — |
-
----
-
-## Metric Verification
-
-PSNR and SSIM (11×11 Gaussian window, `σ = 1.5`) can be verified directly on the released visual outputs against standard ground-truth benchmarks:
-
-```bash
-git clone https://github.com/debashis15/GAMDFormer.git
-cd GAMDFormer
-pip install -r requirements.txt
-
-python evaluate_results.py \
-  --pred_dir path/to/extracted_visuals \
-  --gt_dir path/to/ground_truth \
-  --report_dir reports/benchmark_name
-```
-
----
-
-## Repository Structure
-
-```text
-GAMDFormer/
-├── assets/                  # Representative qualitative comparisons (SIDD, LOLv1, GoPro)
-├── evaluate_results.py      # Standalone PSNR and SSIM evaluation script
-├── requirements.txt         # Evaluation dependencies
-├── LICENSE                  # MIT License
-└── README.md
-```
+- **Training & Testing Code:** *Coming soon.*
+- **Pretrained Weights:** *Coming soon.*
+- **Additional Benchmarks & Results:** *Coming soon.*
 
 ---
 
