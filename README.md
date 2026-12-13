@@ -85,12 +85,17 @@ Download the complete restored test-set visual outputs from [**GitHub Releases (
 If you find **GAMDFormer** useful in your research, please cite our IEEE TCE paper:
 
 ```bibtex
-@article{das2026gamdformer,
-  title   = {GAMDFormer: A Gated Attention Modulation Transformer with Dual-Domain Interaction for Image Restoration},
-  author  = {Das, Debashis and Maji, Suman Kumar},
-  journal = {IEEE Transactions on Consumer Electronics},
-  year    = {2026}
-}
+@ARTICLE{11839654,
+  author={Das, Debashis and Maji, Suman Kumar},
+  journal={IEEE Transactions on Consumer Electronics}, 
+  title={A Gated Attention Modulation Transformer with Dual-Domain Interaction for Image Restoration}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-1},
+  keywords={Image restoration;PSNR;Modeling;Transformers;Frequency;Lighting;Image denoising;Noise reduction;Computers;Conferences;Gated attention;image deblurring;image denoising;low-light image enhancement;spatial–frequency feature fusion},
+  doi={10.1109/TCE.2026.3761839}}
+
 ```
 
 ## License
